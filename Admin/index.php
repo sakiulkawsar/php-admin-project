@@ -21,37 +21,37 @@
 <body class="hold-transition login-page">
 
   <div class="login-box">
-    <!-- <?php
-          if (isset($_POST['submit'])) {
-            extract($_POST);
-            $password = md5($password);
+     <?php
+          // if (isset($_POST['submit'])) {
+          //   extract($_POST);
+          //   $password = md5($password);
 
-            $sql = "SELECT * FROM admins WHERE email='$email' AND `password`='$password'";
-            $result = $db->query($sql);
-            if ($result->num_rows > 0) {
-              session_start();
-              // Set session variables
-              $_SESSION['loggedIn'] = true;
-              $_SESSION['Message'] = "logged in successfully";
+          //   $sql = "SELECT * FROM admins WHERE email='$email' AND `password`='$password'";
+          //   $result = $db->query($sql);
+          //   if ($result->num_rows > 0) {
+          //     session_start();
+          //     // Set session variables
+          //     $_SESSION['loggedIn'] = true;
+          //     $_SESSION['Message'] = "logged in successfully";
 
-              // Set session expiration time (in seconds)
-              $session_duration = 30 * 60; // 30 minutes
-              $_SESSION['expire_time'] = time() + $session_duration;
+          //     // Set session expiration time (in seconds)
+          //     $session_duration = 30 * 60; // 30 minutes
+          //     $_SESSION['expire_time'] = time() + $session_duration;
 
-              header("Location: AdminHome.php");
-            } else {
-              echo "<div class='alert alert-danger'>Invalid Email or Password</div>";
-            }
-          }
-          ?> -->
+          //     header("Location: AdminHome.php");
+          //   } else {
+          //     echo "<div class='alert alert-danger'>Invalid Email or Password</div>";
+          //   }
+          // }
+          ?> 
     <?php
     if (isset($_POST['submit'])) {
       extract($_POST);
       $password = md5($password);
 
-      $sql = "SELECT * FROM admins WHERE email='$email' AND `password`='$password'";
+      $sql = "SELECT * FROM admins WHERE email = '$email' AND password = '$password'";
       $result = $db->query($sql);
-      $record = $result->fetch_assoc();
+      $row = $result->fetch_assoc();
       if ($result->num_rows > 0) {
         session_start();
         // Set session variables
